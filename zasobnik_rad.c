@@ -1,6 +1,5 @@
 #include "zasobnik_rad.h"
 
-/* --- ZÁSOBNÍK (LIFO) --- */
 
 void zasobnik_init(Zasobnik *z) {
     z->pocet = 0;
@@ -8,7 +7,7 @@ void zasobnik_init(Zasobnik *z) {
 
 int zasobnik_vloz(Zasobnik *z, int hodnota) {
     if (z->pocet >= KAPACITA) {
-        return 0; /* Plný zásobník */
+        return 0; 
     }
     z->prvky[z->pocet] = hodnota;
     z->pocet++;
@@ -17,7 +16,7 @@ int zasobnik_vloz(Zasobnik *z, int hodnota) {
 
 int zasobnik_odober(Zasobnik *z, int *hodnota) {
     if (z->pocet <= 0) {
-        return 0; /* Prázdny zásobník, *hodnota ostáva nezmenená */
+        return 0; 
     }
     z->pocet--;
     *hodnota = z->prvky[z->pocet];
@@ -28,7 +27,6 @@ int zasobnik_pocet(const Zasobnik *z) {
     return z->pocet;
 }
 
-/* --- KRUHOVÝ RAD (FIFO) --- */
 
 void rad_init(Rad *r) {
     r->zaciatok = 0;
@@ -38,7 +36,7 @@ void rad_init(Rad *r) {
 
 int rad_vloz(Rad *r, int hodnota) {
     if (r->pocet >= KAPACITA) {
-        return 0; /* Plný rad */
+        return 0; 
     }
     r->prvky[r->koniec] = hodnota;
     r->koniec = (r->koniec + 1) % KAPACITA;
@@ -48,7 +46,7 @@ int rad_vloz(Rad *r, int hodnota) {
 
 int rad_odober(Rad *r, int *hodnota) {
     if (r->pocet <= 0) {
-        return 0; /* Prázdny rad, *hodnota ostáva nezmenená */
+        return 0;
     }
     *hodnota = r->prvky[r->zaciatok];
     r->zaciatok = (r->zaciatok + 1) % KAPACITA;
